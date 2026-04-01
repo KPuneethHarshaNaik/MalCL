@@ -1,0 +1,61 @@
+data:
+  ember_path: "data/ember2018"
+  azclass_path: "data/azclass"
+  num_families: 100
+  task1_families: 50
+  families_per_task: 5
+  num_tasks: 11
+  val_split: 0.1
+  test_split: 0.1
+
+ft_transformer:
+  d_token: 192
+  n_heads: 8
+  n_layers: 6
+  d_ffn_factor: 4
+  dropout: 0.1
+  pre_norm: true
+
+tab_ddpm:
+  d_hidden: 512
+  n_blocks: 6
+  time_emb_dim: 256
+  class_emb_dim: 128
+  T: 1000
+  ddim_steps: 50
+  train_steps_per_task: 10000
+  lr: 2e-4
+  weight_decay: 1e-4
+
+lora:
+  r: 16
+  alpha: 32
+  targets: ["q_proj", "k_proj", "v_proj", "out_proj"]
+
+ewc:
+  lambda: 400
+  n_fisher_samples: 1000
+
+memory:
+  k_per_class: 50         # replay samples per past class
+  distance_metric: "mahalanobis"
+
+training:
+  optimizer: "adamw"
+  lr: 1e-4
+  weight_decay: 1e-5
+  n_epochs: 30
+  batch_size: 256
+  early_stop_patience: 5
+  class_weight_scheme: "inverse_sqrt"
+  lr_schedule: "cosine"
+
+losses:
+  supcon_weight: 0.5
+  supcon_temperature: 0.07
+  kd_weight: 1.0
+  kd_temperature: 4.0
+  ewc_weight: 400
+
+evaluation:
+  metrics: ["mean_acc", "min_acc", "avg_forgetting", "bwt", "fwt"]
